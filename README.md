@@ -1,74 +1,121 @@
-# Nimra Fareed — Research Portfolio
+# Nimra Fareed — Academic & Research Portfolio
 
-Personal academic and research website. Next.js (App Router) · TypeScript · Tailwind CSS v4 · React Three Fiber · Framer Motion.
+\<p align="center">   \<strong>Materials Science Researcher | Physicist\</strong>   \<br />   \<a href="[https://nimrafareed-portfolio.vercel.app/](https://nimrafareed-portfolio.vercel.app/)">Live Portfolio Website\</a> \</p>
 
-## Running locally
+## About the Project
 
-```powershell
-npm install
-npm run dev
-```
+A personal academic and research portfolio website developed for **Nimra Fareed**, a Physics graduate and Materials Science Researcher.
 
-The site runs at http://localhost:3000.
+The website presents her academic background, research interests, MPhil thesis, peer-reviewed publications, professional experience, technical skills, and academic achievements in a structured and professional digital portfolio.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `$env:NEXT_DIST_DIR=".next-build"; npm run build` | Production build that leaves a running dev server alone |
-| `npm run start` | Serve the production build |
-| `npm run typecheck` | TypeScript check |
-| `npm run certificates` | Re-render the certificate PDFs to PNG |
-| `npm run footer-image` | Regenerate the footer's abstract nanomaterial background (`public/images/footer-nanomaterial.jpg`) |
+The portfolio focuses on research in advanced materials, metal-oxide nanomaterials, energy storage, and photocatalysis.
 
-> **Don't run `npm run build` while `npm run dev` is live** — both write to `.next/`, and the build replaces the files the dev server is serving, which produces confusing `ENOENT … _document.js` errors. Either stop the dev server first, or set `NEXT_DIST_DIR` so the build writes elsewhere (see table above).
+## Live Website
 
-## Pages
+🌐 **Portfolio:** [https://nimrafareed-portfolio.vercel.app/](https://nimrafareed-portfolio.vercel.app/)
 
-`/` Home · `/about` · `/research` · `/publications` · `/experience` · `/contact`
+## Academic Profile
 
-## Where the content lives
+| Qualification                               | Institution                   |
+| ------------------------------------------- | ----------------------------- |
+| Master of Philosophy in Physics (2023–2025) | University of Sahiwal         |
+| Master of Science in Physics (2018–2021)    | Bahauddin Zakariya University |
+| Bachelor of Science (2016–2018)             | Bahauddin Zakariya University |
 
-All text and data sit in `src/content/`. Editing these files is the only thing needed to update the site — no layout work.
+### Academic Highlights
 
-| File | Holds |
-| --- | --- |
-| `profile.ts` | Name, title, intro, biography, contact details, languages |
-| `education.ts` | Degrees and academic achievements |
-| `research.ts` | Thesis, objectives, synthesis, characterisation techniques, interests, software |
-| `publications.ts` | Published papers (with DOI) and manuscripts under review |
-| `experience.ts` | Professional roles and research engagements |
-| `certificates.ts` | Certificate entries and their image paths |
+- MPhil CGPA: 3.87/4.00
+- Second Position in Order of Merit
+- 2 Peer-Reviewed Publications
+- 3 Manuscripts Under Review
 
-### Adding a publication
+## Research Focus
 
-Append an object to `publishedWorks` in `src/content/publications.ts`. The DOI drives the external link — the whole card opens `https://doi.org/<doi>` in a new tab.
+The portfolio highlights the following research areas:
 
-For a manuscript still in review, append to `underReviewWorks` instead. Those entries deliberately have no DOI and render no link. When the paper is published, move the entry across and add the DOI.
+- Metal-Oxide Nanomaterials
+- Energy Storage and Supercapacitors
+- Photocatalysis
+- Hydrothermal Synthesis
+- Materials Characterisation
 
-### Adding a certificate
+### MPhil Research
 
-1. Put the original PDF in `source-documents/`.
-2. Add an entry to the `CERTIFICATES` array in `scripts/extract-certificates.mjs`.
-3. Run `npm run certificates` — it writes an unmodified page render to `public/certificates/`.
-4. Append an object to `certificates` in `src/content/certificates.ts` (heading, one-line description, issuer, date, image path, pixel width/height, optional `verifyUrl`).
+**Thesis Title:** Synthesis of Al-Doped Co₃O₄ Nanoparticles by Hydrothermal Method for Supercapacitors.
 
-The certificate grid and lightbox pick it up automatically on Home and About.
+Research activities include:
 
-## Source documents
+- Hydrothermal synthesis of aluminium-doped cobalt oxide nanoparticles.
+- Structural and phase analysis.
+- Optical and vibrational characterisation.
+- Electrochemical evaluation.
+- Investigation of doping effects on material properties.
 
-`source-documents/` holds the original CV and certificate PDFs that every fact on the site is drawn from. Certificate images are page renders of those PDFs — the artwork is never redrawn or edited.
+### Research Techniques
 
-## 3D and motion
+- X-ray Diffraction (XRD)
+- Fourier Transform Infrared Spectroscopy (FTIR)
+- UV-Visible Spectroscopy
+- Raman Spectroscopy
+- Cyclic Voltammetry (CV)
+- Galvanostatic Charge-Discharge (GCD)
+- Electrochemical Impedance Spectroscopy (EIS)
+- Photocatalytic Activity Analysis
 
-Three.js loads in its own async chunk (`src/components/three/index.tsx`) so it never blocks first paint. `Canvas3D` refuses to mount when WebGL is missing or the visitor has `prefers-reduced-motion: reduce`, and renders a static gradient instead. Scene geometry is instanced, device pixel ratio is capped, and each canvas only mounts once it approaches the viewport.
+## Publications
 
-## Design tokens
+The portfolio presents published research and manuscripts currently under peer review.
 
-Colours, fonts, type scale, radii and shadows are defined once in the `@theme` block of `src/app/globals.css`:
+**Published Research:**
 
-- Deep Teal `#102C35` · Ocean Teal `#175B64` · Soft Aqua `#62B6B0` · Warm Ivory `#F4F1E8` · White `#FFFFFF`
+- RSC Advances — Royal Society of Chemistry.
+- Inorganic Chemistry Communications — Elsevier.
 
-## Before deploying
+**Manuscripts Under Review:** 3 research manuscripts.
 
-`src/app/layout.tsx`, `src/app/sitemap.ts` and `src/app/robots.ts` use the placeholder origin `https://nimrafareed.example`. Replace it with the real domain.
+Publication records link directly to their respective publisher/DOI pages where available.
+
+## Website Features
+
+- Professional academic profile and biography.
+- Interactive research portfolio.
+- Dedicated publications section with DOI links.
+- Academic qualifications and achievements.
+- Professional experience and research activities.
+- Technical skills and research tools.
+- Academic certificates and credentials.
+- Contact section for research collaboration and enquiries.
+- Responsive navigation and page layouts.
+- Interactive scientific 3D visualisation.
+
+## Website Sections
+
+| Section      | Description                                   |
+| ------------ | --------------------------------------------- |
+| Home         | Introduction and academic highlights          |
+| About        | Biography, education and achievements         |
+| Research     | MPhil thesis, objectives and research methods |
+| Publications | Published papers and manuscripts under review |
+| Experience   | Professional and research experience          |
+| Contact      | Academic enquiries and collaboration          |
+
+## Purpose
+
+The purpose of this website is to establish a professional online academic presence, showcase research contributions, provide easy access to publications, and support academic networking and research collaboration.
+
+## Contact
+
+**Nimra Fareed**
+Materials Science Researcher
+
+📧 Email: [nimrafareed979@gmail.com](mailto\:nimrafareed979@gmail.com)
+
+🌐 Website: [https://nimrafareed-portfolio.vercel.app/](https://nimrafareed-portfolio.vercel.app/)
+
+---
+
+## Development Credit
+
+Designed and developed by [**NovaroX Digital Company**](https://www.novaroxdigital.com/).
+
+© 2026 Nimra Fareed. All rights reserved.
