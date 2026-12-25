@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Brand palette ---- */
+  --color-deep-teal: #102c35;
+  --color-ocean-teal: #175b64;
+  --color-soft-aqua: #62b6b0;
+  --color-ivory: #f4f1e8;
+  --color-paper: #ffffff;
+
+  /* Tonal steps derived from the palette */
+  --color-deep-teal-800: #163a45;
+  --color-deep-teal-600: #1b4a55;
+  --color-aqua-200: #cfe6e3;
+  --color-aqua-100: #e6f2f0;
+  --color-ivory-dim: #e9e4d6;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 6.2vw, 5.1rem);
+  --text-h1: clamp(2.1rem, 4.6vw, 3.4rem);
+  --text-h2: clamp(1.6rem, 2.9vw, 2.3rem);
+  --text-eyebrow: 0.72rem;
+
+  --radius-card: 1.25rem;
+
+  --shadow-soft: 0 1px 2px rgba(16, 44, 53, 0.04), 0 12px 32px -14px rgba(16, 44, 53, 0.16);
+  --shadow-lift: 0 2px 4px rgba(16, 44, 53, 0.05), 0 26px 60px -22px rgba(16, 44, 53, 0.3);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --page-bg: var(--color-ivory);
+    --page-fg: var(--color-deep-teal);
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: color-mix(in oklab, var(--color-deep-teal) 12%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--page-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "cv05";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-soft-aqua);
+    color: var(--color-deep-teal);
+  }
+}
+
+@layer components {
+/* ---- Typography helpers ---- */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+}
+
+/* ---- Focus ---- */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-soft-aqua);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Scrollbar ---- */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ivory-dim);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-ocean-teal) 45%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--color-ivory-dim);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ocean-teal);
+  }
+}
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

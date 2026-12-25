@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+.next-build/
+out/
+build/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Environment and credentials
+.env*
+*.pem
+*.key
+*.p12
+credentials.json
+
+# Private source material — the CV and the original certificate PDFs.
+# The rendered certificate images in public/certificates/ are published;
+# these originals are not.
+source-documents/
+
+# Tooling scratch output
+.playwright-mcp/
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
